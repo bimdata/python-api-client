@@ -91,6 +91,7 @@ class ModelWithPositioningPlan(ModelNormal):
             'plan': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'translation_x': (float, none_type,),  # noqa: E501
             'translation_y': (float, none_type,),  # noqa: E501
+            'translation_z': (float, none_type,),  # noqa: E501
             'rotate_z': (float, none_type,),  # noqa: E501
             'scale': (float, none_type,),  # noqa: E501
             'opacity': (float, none_type,),  # noqa: E501
@@ -105,6 +106,7 @@ class ModelWithPositioningPlan(ModelNormal):
         'plan': 'plan',  # noqa: E501
         'translation_x': 'translation_x',  # noqa: E501
         'translation_y': 'translation_y',  # noqa: E501
+        'translation_z': 'translation_z',  # noqa: E501
         'rotate_z': 'rotate_z',  # noqa: E501
         'scale': 'scale',  # noqa: E501
         'opacity': 'opacity',  # noqa: E501
@@ -157,6 +159,7 @@ class ModelWithPositioningPlan(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             translation_x (float, none_type): [optional]  # noqa: E501
             translation_y (float, none_type): [optional]  # noqa: E501
+            translation_z (float, none_type): [optional]  # noqa: E501
             rotate_z (float, none_type): [optional]  # noqa: E501
             scale (float, none_type): [optional]  # noqa: E501
             opacity (float, none_type): [optional]  # noqa: E501
@@ -244,6 +247,7 @@ class ModelWithPositioningPlan(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             translation_x (float, none_type): [optional]  # noqa: E501
             translation_y (float, none_type): [optional]  # noqa: E501
+            translation_z (float, none_type): [optional]  # noqa: E501
             rotate_z (float, none_type): [optional]  # noqa: E501
             scale (float, none_type): [optional]  # noqa: E501
             opacity (float, none_type): [optional]  # noqa: E501

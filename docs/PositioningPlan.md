@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **translation_x** | **float, none_type** |  | [optional] 
 **translation_y** | **float, none_type** |  | [optional] 
+**translation_z** | **float, none_type** |  | [optional] 
 **rotate_z** | **float, none_type** |  | [optional] 
 **scale** | **float, none_type** |  | [optional] 
 **opacity** | **float, none_type** |  | [optional] 

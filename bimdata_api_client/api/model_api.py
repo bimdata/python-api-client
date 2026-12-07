@@ -902,81 +902,6 @@ class ModelApi(object):
             },
             api_client=api_client
         )
-        self.bulk_full_update_model_property_endpoint = _Endpoint(
-            settings={
-                'response_type': ([ModelProperty],),
-                'auth': [
-                    'ApiKey',
-                    'BIMData_Connect',
-                    'BIMData_Connect',
-                    'Bearer'
-                ],
-                'endpoint_path': '/cloud/{cloud_pk}/project/{project_pk}/model/{model_pk}/property/bulk_update',
-                'operation_id': 'bulk_full_update_model_property',
-                'http_method': 'PATCH',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                    'cloud_pk',
-                    'model_pk',
-                    'project_pk',
-                    'property_request',
-                ],
-                'required': [
-                    'cloud_pk',
-                    'model_pk',
-                    'project_pk',
-                    'property_request',
-                ],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                    'cloud_pk':
-                        (int,),
-                    'model_pk':
-                        (int,),
-                    'project_pk':
-                        (int,),
-                    'property_request':
-                        ([PropertyRequest],),
-                },
-                'attribute_map': {
-                    'cloud_pk': 'cloud_pk',
-                    'model_pk': 'model_pk',
-                    'project_pk': 'project_pk',
-                },
-                'location_map': {
-                    'cloud_pk': 'path',
-                    'model_pk': 'path',
-                    'project_pk': 'path',
-                    'property_request': 'body',
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [
-                    'application/json',
-                    'application/x-www-form-urlencoded',
-                    'multipart/form-data'
-                ]
-            },
-            api_client=api_client
-        )
         self.bulk_remove_classifications_of_element_endpoint = _Endpoint(
             settings={
                 'response_type': None,
@@ -1320,7 +1245,7 @@ class ModelApi(object):
                 ],
                 'endpoint_path': '/cloud/{cloud_pk}/project/{project_pk}/model/{model_pk}/property/bulk_update',
                 'operation_id': 'bulk_update_model_property',
-                'http_method': 'PUT',
+                'http_method': 'PATCH',
                 'servers': None,
             },
             params_map={
@@ -15244,96 +15169,6 @@ class ModelApi(object):
             element_request
         return self.bulk_full_update_elements_endpoint.call_with_http_info(**kwargs)
 
-    def bulk_full_update_model_property(
-        self,
-        cloud_pk,
-        model_pk,
-        project_pk,
-        property_request,
-        **kwargs
-    ):
-        """Update some fields of many properties of a model  # noqa: E501
-
-         Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we'll be 400 with the list of errors   Required scopes: ifc:write, model:write  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.bulk_full_update_model_property(cloud_pk, model_pk, project_pk, property_request, async_req=True)
-        >>> result = thread.get()
-
-        Args:
-            cloud_pk (int): A unique integer value identifying this cloud.
-            model_pk (int): A unique integer value identifying this model.
-            project_pk (int): A unique integer value identifying this project.
-            property_request ([PropertyRequest]):
-
-        Keyword Args:
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            [ModelProperty]
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['cloud_pk'] = \
-            cloud_pk
-        kwargs['model_pk'] = \
-            model_pk
-        kwargs['project_pk'] = \
-            project_pk
-        kwargs['property_request'] = \
-            property_request
-        return self.bulk_full_update_model_property_endpoint.call_with_http_info(**kwargs)
-
     def bulk_remove_classifications_of_element(
         self,
         cloud_pk,
@@ -15718,9 +15553,9 @@ class ModelApi(object):
         property_request,
         **kwargs
     ):
-        """Update all fields of many properties of a model  # noqa: E501
+        """Update some fields of many properties of a model  # noqa: E501
 
-         Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we'll be 400 with the list of errors   # noqa: E501
+         Bulk update. Similar to update, but the body should be a list of objects to patch or put The response will be a list (in the same order) of updated objects or of errors if any If at least one update succeeded, the status code will be 200. If every update failed, the status code we'll be 400 with the list of errors   Required scopes: ifc:write, model:write  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

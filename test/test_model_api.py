@@ -94,13 +94,6 @@ class TestModelApi(unittest.TestCase):
         """
         pass
 
-    def test_bulk_full_update_model_property(self):
-        """Test case for bulk_full_update_model_property
-
-        Update some fields of many properties of a model  # noqa: E501
-        """
-        pass
-
     def test_bulk_remove_classifications_of_element(self):
         """Test case for bulk_remove_classifications_of_element
 
@@ -132,7 +125,7 @@ class TestModelApi(unittest.TestCase):
     def test_bulk_update_model_property(self):
         """Test case for bulk_update_model_property
 
-        Update all fields of many properties of a model  # noqa: E501
+        Update some fields of many properties of a model  # noqa: E501
         """
         pass
 
