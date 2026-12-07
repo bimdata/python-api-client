@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v10.43.0 (2026-12-07)
+
+### Feature
+
+- Minor: empty commit for semver release
+  ([`1f5b9c0`](https://github.com/bimdata/python-api-client/commit/1f5b9c0b8de12169950862506a880a3072723fd0))
+
+
 ## v10.42.1 (2026-11-19)
 
 ### Fix
