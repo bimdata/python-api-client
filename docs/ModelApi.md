@@ -4844,6 +4844,9 @@ with bimdata_api_client.ApiClient(configuration) as api_client:
         position=[
             3.14,
         ],
+        direction=[
+            3.14,
+        ],
     ) # ModelOnModelPositionCreationRequest | 
 
     # example passing only required values which don't have defaults set
@@ -20925,6 +20928,9 @@ with bimdata_api_client.ApiClient(configuration) as api_client:
     project_pk = 1 # int | A unique integer value identifying this project.
     patched_model_on_model_position_request = PatchedModelOnModelPositionRequest(
         position=[
+            3.14,
+        ],
+        direction=[
             3.14,
         ],
     ) # PatchedModelOnModelPositionRequest |  (optional)

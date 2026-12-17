@@ -62,6 +62,9 @@ class ModelOnModelPosition(ModelNormal):
         ('position',): {
             'max_items': 3,
         },
+        ('direction',): {
+            'max_items': 3,
+        },
     }
 
     @cached_property
@@ -87,6 +90,7 @@ class ModelOnModelPosition(ModelNormal):
         return {
             'positioned_model': (int,),  # noqa: E501
             'position': ([float],),  # noqa: E501
+            'direction': ([float], none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -97,6 +101,7 @@ class ModelOnModelPosition(ModelNormal):
     attribute_map = {
         'positioned_model': 'positioned_model',  # noqa: E501
         'position': 'position',  # noqa: E501
+        'direction': 'direction',  # noqa: E501
     }
 
     read_only_vars = {
@@ -145,6 +150,7 @@ class ModelOnModelPosition(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            direction ([float], none_type): Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -230,6 +236,7 @@ class ModelOnModelPosition(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            direction ([float], none_type): Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

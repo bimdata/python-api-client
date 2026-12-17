@@ -84,6 +84,7 @@ class ModelInModelPosition(ModelNormal):
         return {
             'parent_model': (int,),  # noqa: E501
             'position': ([float],),  # noqa: E501
+            'direction': ([float], none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -94,22 +95,25 @@ class ModelInModelPosition(ModelNormal):
     attribute_map = {
         'parent_model': 'parent_model',  # noqa: E501
         'position': 'position',  # noqa: E501
+        'direction': 'direction',  # noqa: E501
     }
 
     read_only_vars = {
         'position',  # noqa: E501
+        'direction',  # noqa: E501
     }
 
     _composed_schemas = {}
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, parent_model, position, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, parent_model, position, direction, *args, **kwargs):  # noqa: E501
         """ModelInModelPosition - a model defined in OpenAPI
 
         Args:
             parent_model (int):
             position ([float]): Must be an array [x,y,z] of the position of the positioned model in reference model coordinates
+            direction ([float], none_type): Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -171,6 +175,7 @@ class ModelInModelPosition(ModelNormal):
 
         self.parent_model = parent_model
         self.position = position
+        self.direction = direction
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

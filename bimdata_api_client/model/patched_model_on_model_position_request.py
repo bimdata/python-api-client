@@ -62,6 +62,9 @@ class PatchedModelOnModelPositionRequest(ModelNormal):
         ('position',): {
             'max_items': 3,
         },
+        ('direction',): {
+            'max_items': 3,
+        },
     }
 
     @cached_property
@@ -86,6 +89,7 @@ class PatchedModelOnModelPositionRequest(ModelNormal):
         """
         return {
             'position': ([float],),  # noqa: E501
+            'direction': ([float], none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -95,6 +99,7 @@ class PatchedModelOnModelPositionRequest(ModelNormal):
 
     attribute_map = {
         'position': 'position',  # noqa: E501
+        'direction': 'direction',  # noqa: E501
     }
 
     read_only_vars = {
@@ -139,6 +144,7 @@ class PatchedModelOnModelPositionRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             position ([float]): Must be an array [x,y,z] of the position of the positioned model in reference model coordinates. [optional]  # noqa: E501
+            direction ([float], none_type): Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -221,6 +227,7 @@ class PatchedModelOnModelPositionRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             position ([float]): Must be an array [x,y,z] of the position of the positioned model in reference model coordinates. [optional]  # noqa: E501
+            direction ([float], none_type): Must be an array [x,y,z] of the direction of the positioned model in reference model coordinates. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

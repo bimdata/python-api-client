@@ -10165,7 +10165,7 @@ class CollaborationApi(object):
     ):
         """Create a complete DMS tree  # noqa: E501
 
-        Create a DMS structure of folders  Required scopes: org:manage  # noqa: E501
+        Create a DMS structure of folders  Required scopes: document:write  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -10251,7 +10251,7 @@ class CollaborationApi(object):
     ):
         """Create a document  # noqa: E501
 
-        Create a document. If the document is one of {'GLTF', 'POINT_CLOUD', 'IFC', 'PHOTOSPHERE', 'DXF', 'OBJ', 'DWG'}, a model will be created and attached to this document  Required scopes: document:write  # noqa: E501
+        Create a document. If the document is one of {'DWG', 'PHOTOSPHERE', 'GLTF', 'OBJ', 'POINT_CLOUD', 'DXF', 'IFC'}, a model will be created and attached to this document  Required scopes: document:write  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -11722,7 +11722,7 @@ class CollaborationApi(object):
     ):
         """Delete a folder  # noqa: E501
 
-        All files and subfolders will be deleted too. If folder is a project's root folder, only children are deleted  Required scopes: document:write  # noqa: E501
+        All files and subfolders will be deleted too. If folder is a project's root folder, only children are deleted. Users must have a write permission on every subfolder  Required scopes: document:write  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -15429,7 +15429,7 @@ class CollaborationApi(object):
     ):
         """Retrieve the complete DMS tree  # noqa: E501
 
-        Retrieve the complete DMS tree (all folders and all documents in the project)  # noqa: E501
+        Retrieve the complete DMS tree (all folders and all documents in the project)  Required scopes: document:read  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -15512,7 +15512,7 @@ class CollaborationApi(object):
     ):
         """Retrieve folder tree of the project  # noqa: E501
 
-        Retrieve folder tree of the project  # noqa: E501
+        Retrieve folder tree of the project  Required scopes: document:read  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -15758,7 +15758,7 @@ class CollaborationApi(object):
     ):
         """Retrieve the complete DMS tree  # noqa: E501
 
-        Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree  # noqa: E501
+        Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree  Required scopes: document:read  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -17440,7 +17440,7 @@ class CollaborationApi(object):
     ):
         """Leave the project  # noqa: E501
 
-        Leave the project. Only authenticated users (no app) can call this route.  Required scopes: org:manage  # noqa: E501
+        Leave the project. Only authenticated users (no app) can call this route.  Required scopes: user:write  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

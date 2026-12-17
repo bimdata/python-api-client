@@ -1762,7 +1762,7 @@ Name | Type | Description  | Notes
 
 Create a complete DMS tree
 
-Create a DMS structure of folders  Required scopes: org:manage
+Create a DMS structure of folders  Required scopes: document:write
 
 ### Example
 
@@ -1821,14 +1821,14 @@ with bimdata_api_client.ApiClient(configuration) as api_client:
     id = 1 # int | A unique integer value identifying this project.
     write_folder_request = [
         WriteFolderRequest(
-            parent_id=1,
-            default_permission=1,
             name="name_example",
+            default_permission=1,
+            parent_id=1,
             children=[
                 WriteFolder(
-                    parent_id=1,
-                    default_permission=1,
                     name="name_example",
+                    default_permission=1,
+                    parent_id=1,
                     children=None,
                 ),
             ],
@@ -1885,7 +1885,7 @@ Name | Type | Description  | Notes
 
 Create a document
 
-Create a document. If the document is one of {'GLTF', 'POINT_CLOUD', 'IFC', 'PHOTOSPHERE', 'DXF', 'OBJ', 'DWG'}, a model will be created and attached to this document  Required scopes: document:write
+Create a document. If the document is one of {'DWG', 'PHOTOSPHERE', 'GLTF', 'OBJ', 'POINT_CLOUD', 'DXF', 'IFC'}, a model will be created and attached to this document  Required scopes: document:write
 
 ### Example
 
@@ -3823,7 +3823,7 @@ void (empty response body)
 
 Delete a folder
 
-All files and subfolders will be deleted too. If folder is a project's root folder, only children are deleted  Required scopes: document:write
+All files and subfolders will be deleted too. If folder is a project's root folder, only children are deleted. Users must have a write permission on every subfolder  Required scopes: document:write
 
 ### Example
 
@@ -8591,7 +8591,7 @@ Name | Type | Description  | Notes
 
 Retrieve the complete DMS tree
 
-Retrieve the complete DMS tree (all folders and all documents in the project)
+Retrieve the complete DMS tree (all folders and all documents in the project)  Required scopes: document:read
 
 ### Example
 
@@ -8707,7 +8707,7 @@ Name | Type | Description  | Notes
 
 Retrieve folder tree of the project
 
-Retrieve folder tree of the project
+Retrieve folder tree of the project  Required scopes: document:read
 
 ### Example
 
@@ -9020,7 +9020,7 @@ Name | Type | Description  | Notes
 
 Retrieve the complete DMS tree
 
-Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree
+Retrieve the complete DMS tree (all folders and all documents in the project). DEPRECATED: renamed to getProjectDMSTree  Required scopes: document:read
 
 ### Example
 
@@ -11186,7 +11186,7 @@ Name | Type | Description  | Notes
 
 Leave the project
 
-Leave the project. Only authenticated users (no app) can call this route.  Required scopes: org:manage
+Leave the project. Only authenticated users (no app) can call this route.  Required scopes: user:write
 
 ### Example
 
@@ -12507,7 +12507,7 @@ with bimdata_api_client.ApiClient(configuration) as api_client:
     project_pk = 1 # int | A unique integer value identifying this project.
     patched_document_text_request = PatchedDocumentTextRequest(
         text="text_example",
-        language="italian",
+        language="spanish",
     ) # PatchedDocumentTextRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -12630,9 +12630,9 @@ with bimdata_api_client.ApiClient(configuration) as api_client:
     id = 1 # int | A unique integer value identifying this folder.
     project_pk = 1 # int | A unique integer value identifying this project.
     patched_edit_folder_request = PatchedEditFolderRequest(
-        parent_id=1,
-        default_permission=1,
         name="name_example",
+        default_permission=1,
+        parent_id=1,
         propagate=False,
     ) # PatchedEditFolderRequest |  (optional)
 

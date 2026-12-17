@@ -119,7 +119,7 @@ void (empty response body)
 
 Create a user
 
-Create a user, linked to the provider. This route is only useful when used with `ProjetAccessToken`s. If user already exists, it responds with a 200 instead of a 201
+Create a user, linked to the provider. This route is only useful when used with `ProjetAccessToken`s. If user already exists, it responds with a 200 instead of a 201  Required scopes: org:manage
 
 ### Example
 
@@ -229,7 +229,7 @@ Name | Type | Description  | Notes
 
 Delete user from BIMData
 
-Delete the user and all clouds where the user is alone
+Delete the user and all clouds where the user is alone  Required scopes: org:manage
 
 ### Example
 
